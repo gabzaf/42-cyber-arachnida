@@ -1,6 +1,6 @@
 # Concepts
 
-The ideas behind the project, each kept to what you need to build it.
+The ideas behind the project, each kept to what I need to build it.
 
 ## Web scraping
 
@@ -17,7 +17,7 @@ The request/response protocol the web runs on.
 
 ## HTML parsing
 
-Turning raw HTML into elements you can query.
+Turning raw HTML into elements I can query.
 
 | Element       | Attribute | Gives            |
 |---------------|-----------|------------------|
@@ -41,14 +41,14 @@ https://blog.example.co.uk/
 ```
 
 - **Host** = subdomain(s) + registered domain + TLD (top-level domain).
-- **Crawl scope**: you can follow links on the same host only (`blog.example.co.uk`), or on the whole registered domain (`*.example.co.uk`). Following external links makes the crawl effectively unbounded.
+- **Crawl scope**: I can follow links on the same host only (`blog.example.co.uk`), or on the whole registered domain (`*.example.co.uk`). Following external links makes the crawl effectively unbounded.
 - **Pitfall**: a plain "ends with" check on the host is unsafe, because `evilexample.com` ends with `example.com`. Compare whole parts separated by dots. Also watch for TLDs made of two parts, like `co.uk`.
 
 ## Recursive crawling
 
 The site is a graph: pages are nodes and links are edges.
 
-- **Depth**: how many links away from the start URL you are (`-l`).
+- **Depth**: how many links away from the start URL a page is (`-l`).
 - **Visited set**: stops the crawler from looping on pages that link to each other.
 - **Visit order**: there are two ways to walk the graph:
 
@@ -65,7 +65,7 @@ The site is a graph: pages are nodes and links are edges.
 | Level by level | BFS (breadth-first search) | start, A, B, C, D, E | Queue: add links to the back, take pages from the front |
 | One branch first | DFS (depth-first search)   | start, A, C, D, B, E | Recursion (or a stack): follow the first link right away |
 
-  Both work with `-l`. BFS handles all depth 1 pages before any at depth 2, which makes the limit easier to follow. DFS is what a plain recursive function gives you.
+  Both work with `-l`. BFS handles all depth 1 pages before any at depth 2, which makes the limit easier to follow. DFS is what a plain recursive function gives me.
 
 ## File types
 
