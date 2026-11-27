@@ -1,13 +1,61 @@
 #!/usr/bin/env python3
 """spider: download images from a website."""
 
+import argparse
 import sys
+from urllib.parse import urlparse
 
+DEFAULT_DEPTH = 5
+DEFAULT_PATH = "./data/"
+
+
+def positive_int(value: str) -> int:
+    """argparse type: accept only integers >= 1."""
+    try:
+        number = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"'{value}' is not a number")
+    if number < 1:
+        raise argparse.ArgumentTypeError(f"'{value}' must be >= 1")
+    return number
+
+
+def parse_args(argv=None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        prog="spider",
+        description="Download images from a website.",
+    )
+    parser.add_argument(
+        "-r", action="store_true",
+        help="download recursively, following links",
+    )
+    parser.add_argument(
+        "-l", type=positive_int, default=None, metavar="N",
+        help=f"max recursion depth, requires -r (default: {DEFAULT_DEPTH})",
+    )
+    parser.add_argument(
+        "-p", default=DEFAULT_PATH, metavar="PATH",
+        help=f"directory to save images (default: {DEFAULT_PATH})",
+    )
+    parser.add_argument("url", metavar="URL", help="start URL (http or https)")
+
+    args = parser.parse_args(argv)
+
+    if args.l is not None and not args.r:
+        parser.error("-l requires -r")
+    if args.l is None:
+        args.l = DEFAULT_DEPTH
+
+    parsed = urlparse(args.url)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        parser.error(f"invalid URL '{args.url}' (expected http:// or https://)")
+
+    return args
 
 def main() -> int:
-    print("spider: not implemented yet")
+    args = parse_args()
+    print(vars(args))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
