@@ -14,10 +14,10 @@ The build, step by step. Each step ends with something I can run and check befor
 
 ### 1. Arguments
 
-- [ ] Parse `-r`, `-l N`, `-p PATH` and `URL`.
-- [ ] Defaults: no recursion, depth `5`, path `./data/`.
-- [ ] Reject bad input: no URL, `N` not a positive number, unknown flag.
-- [ ] Decide what `-l` without `-r` does (ignore it or error) and record it under Decisions.
+- [x] Parse `-r`, `-l N`, `-p PATH` and `URL`.
+- [x] Defaults: no recursion, depth `5`, path `./data/`.
+- [x] Reject bad input: no URL, `N` not a positive number, unknown flag.
+- [x] Decide what `-l` without `-r` does (ignore it or error) and record it under Decisions.
 
 **Check:** print the parsed options for a few combinations.
 
@@ -91,9 +91,13 @@ Choices the subject leaves open, and what I picked.
 | Language | Python 3.11 | Already installed, and the standard library covers HTTP, HTML parsing and arguments |
 | Libraries | Standard library only: `urllib.request`, `html.parser`, `argparse` | Nothing to install for the evaluation, and the parsing logic stays my own |
 | Entry point | `spider` file at the repo root with a `python3` shebang, made executable | The subject runs it as `./spider`, with no `.py` extension |
+| `-l` without `-r` | Error: `-l requires -r` | The subject only defines `-l` together with `-r`, and silently ignoring it would hide a mistake |
+| URL check | Only `http://` and `https://` with a host | Fail early with a clear message, before any network call |
+| Bad input | `parser.error()`: prints usage plus a message, exits with `2` | Standard CLI behavior, and argparse already does this for its own errors |
 
 ## Log
 
 What I did, what broke, what I learned.
 
 - **Step 0**: created `spider` with `#!/usr/bin/env python3` and ran `chmod +x spider`. `./spider` prints a placeholder and exits with `0`. The shebang tells the OS which interpreter to use, and without `chmod +x` the shell refuses to run the file.
+- **Step 1**: parsing with `argparse`. `-l` defaults to `None` so I can tell whether it was typed, then becomes `5`. A custom `type=positive_int` rejects `abc`, `0` and negatives. Combined flags (`-rl 3`) work for free. All the check cases pass.
