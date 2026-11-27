@@ -6,9 +6,9 @@ The build, step by step. Each step ends with something I can run and check befor
 
 ### 0. Setup
 
-- [ ] Choose a language.
-- [ ] Choose libraries. An HTTP client and an HTML parser are fine. Crawlers (`scrapy`, `wget`) are not.
-- [ ] Make `./spider` executable from the repo root.
+- [x] Choose a language.
+- [x] Choose libraries. An HTTP client and an HTML parser are fine. Crawlers (`scrapy`, `wget`) are not.
+- [x] Make `./spider` executable from the repo root.
 
 **Check:** `./spider` runs and prints something.
 
@@ -88,10 +88,12 @@ Choices the subject leaves open, and what I picked.
 
 | Topic | Choice | Why |
 |-------|--------|-----|
-|       |        |     |
+| Language | Python 3.11 | Already installed, and the standard library covers HTTP, HTML parsing and arguments |
+| Libraries | Standard library only: `urllib.request`, `html.parser`, `argparse` | Nothing to install for the evaluation, and the parsing logic stays my own |
+| Entry point | `spider` file at the repo root with a `python3` shebang, made executable | The subject runs it as `./spider`, with no `.py` extension |
 
 ## Log
 
 What I did, what broke, what I learned.
 
-- 
+- **Step 0**: created `spider` with `#!/usr/bin/env python3` and ran `chmod +x spider`. `./spider` prints a placeholder and exits with `0`. The shebang tells the OS which interpreter to use, and without `chmod +x` the shell refuses to run the file.
