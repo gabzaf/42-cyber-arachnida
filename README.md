@@ -9,6 +9,8 @@ Two small tools for web image scraping and metadata inspection.
 
 Supported formats: `jpg`, `jpeg`, `png`, `gif`, `bmp`.
 
+Background on the concepts involved: [CONCEPTS.md](CONCEPTS.md).
+
 ## Usage
 
 ```bash
